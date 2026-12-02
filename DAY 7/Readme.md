@@ -1,5 +1,5 @@
 
-<h1>DAY 1 TASKS</h1>
+<h1>DAY 7 TASK</h1>
 
 <h3>TEMPERATURE</h3>
 
