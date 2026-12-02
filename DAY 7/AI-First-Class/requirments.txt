@@ -1,0 +1,28 @@
+
+# LangChain Framework
+langchain
+langchain-core
+langchain-community
+
+# Groq LLM Integration
+langchain-groq
+
+# Agent Workflow Management
+langgraph
+
+# Vector Database for Medicine Information
+chromadb
+langchain-chroma
+
+# Environment Variables
+python-dotenv
+
+# Data Validation
+pydantic
+
+# Data Handling
+pandas
+
+# API Development (Optional)
+fastapi
+uvicorn
