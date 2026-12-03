@@ -1,33 +1,67 @@
 
-<h1>DAY 7 TASKS</h1>
+<h1>DAY 8 TASKS</h1>
 
 <h2>My Project</h2>
 
-<p>I pushed my Sailesh Medicals project files into the GitHub repository. After uploading the project, I checked the repository and noticed that the .gitignore, .venv, and .env files were not added to GitHub.</p>
+<p>In Day 8, I continued working on my <strong>Sailesh Medicals – Pharmacy Assistant Agentic AI Project</strong>. I updated the existing tools.py file and created agents.py and team.py. I also replaced the app.py file to implement a multi-agent workflow using LangGraph.</p>
 
-<p>The .gitignore file contains instructions to exclude unnecessary files and folders, such as .venv and .env, from the repository.</p>
+<p>The main objective of Day 8 is to divide the pharmacy management tasks among different AI agents and coordinate their activities using a supervisor agent.</p>
 
-<p>The .venv folder contains the project's Python virtual environment and installed packages. The .env file contains sensitive information such as the Groq API key and other environment variables.</p>
+<p>The project uses LangChain, LangGraph, Groq, Pydantic, and ChromaDB to build an intelligent pharmacy assistant.</p>
 
-<p>These files are excluded from GitHub to protect confidential information and avoid uploading unnecessary project files.</p>
-
-<h2>My Split</h2>
+<h2>My Role Cards</h2>
 
 <p>In my business, <strong>Sailesh Medicals</strong>, the receptionist is an AI bot, and customers are the people who visit or contact the medical shop.</p>
 
-<p><strong>check_medicine_availability:</strong> It is responsible for checking whether a particular medicine is available in the shop.</p>
+<p><strong>1. Sales Agent:</strong> It is responsible for handling customer queries, checking medicine availability, providing medicine prices, answering frequently asked questions, and collecting medicine order details.</p>
 
-<p><strong>get_medicine_price:</strong> It is responsible for providing the price of medicines.</p>
+<p><strong>Tools Used:</strong> check_medicine_availability, get_medicine_price, calculate_order_total, and search_faq.</p>
 
-<p><strong>calculate_order_total:</strong> It calculates the total cost based on the medicine quantity.</p>
+<p><strong>Reads:</strong> Customer messages, medicine details, prices, stock availability, and FAQs.</p>
 
-<p><strong>save_order:</strong> It stores the approved medicine order details in the CSV database.</p>
+<p><strong>Writes:</strong> Customer responses and medicine order details.</p>
 
-<p><strong>owner_approval:</strong> It allows the pharmacist or shop owner to verify medicine availability and prescription requirements before confirming an order.</p>
+<p><strong>2. Marketing Agent:</strong> It is responsible for generating promotional content and social media posts for Sailesh Medicals based on the owner's instructions.</p>
+
+<p><strong>Tools Used:</strong> Groq LLM for generating marketing content.</p>
+
+<p><strong>Reads:</strong> Owner's marketing requests and business information.</p>
+
+<p><strong>Writes:</strong> Marketing posts and promotional content drafts.</p>
+
+<p><strong>3. Operations Agent:</strong> It is responsible for processing approved medicine orders, saving order details in the CSV database, and generating invoices.</p>
+
+<p><strong>Tools Used:</strong> save_order and medicine order-processing functions.</p>
+
+<p><strong>Reads:</strong> Approved order details, medicine information, and prescription verification status.</p>
+
+<p><strong>Writes:</strong> Confirmed orders in the CSV database and invoice details.</p>
+
+<p><strong>4. Pharmacist Approval:</strong> It allows the pharmacist or shop owner to review medicine orders and verify prescription requirements before processing applicable orders.</p>
+
+<p><strong>5. Supervisor Agent:</strong> It manages the entire workflow and decides which agent should execute the next task based on the customer's message and the current order status.</p>
+
+<h2>My Tools</h2>
+
+<p>In Day 8, I integrated the existing pharmacy tools with the multi-agent system.</p>
+
+<p><strong>check_medicine_availability:</strong> It checks whether a particular medicine is available in the pharmacy.</p>
+
+<p><strong>get_medicine_price:</strong> It retrieves the price of the requested medicine.</p>
+
+<p><strong>calculate_order_total:</strong> It calculates the total cost based on the medicine price and required quantity.</p>
+
+<p><strong>search_faq:</strong> It searches frequently asked pharmacy questions using ChromaDB and retrieves relevant information.</p>
+
+<p><strong>save_order:</strong> It stores approved medicine order details in the CSV database.</p>
+
+<p><strong>owner_approval:</strong> It pauses the workflow and requests pharmacist or owner approval before processing an applicable order.</p>
 
 <h2>Pydantic Model for My Business</h2>
 
-<p>In my business, the Pydantic model consists of the following details:</p>
+<p>In my business, I use Pydantic models to collect and validate customer medicine order information.</p>
+
+<p>The order model consists of the following details:</p>
 
 <ol>
     <li>Customer name</li>
@@ -35,21 +69,123 @@
     <li>Required quantity</li>
     <li>Order date</li>
     <li>Order type (Pickup or Delivery)</li>
+    <li>Total price</li>
     <li>Prescription requirement</li>
+    <li>Prescription verification status</li>
 </ol>
 
-<p>The Pydantic model is responsible for collecting and validating the required information from customers to place medicine orders.</p>
+<p>The Pydantic model validates the collected information and ensures that the required order details are available before further processing.</p>
 
-<p>In the backend, the collected details are sent to the medicine-ordering functions, where the system checks medicine information, calculates the total price, and requests pharmacist approval.</p>
+<p>After collecting the order details, the Sales Agent prepares the order information. The pharmacist verifies the order and prescription requirements where applicable. Once approved, the Operations Agent saves the order in the CSV database.</p>
 
-<p>After verification and approval, the save_order function stores the customer's order details in the CSV database.</p>
+<h2>My State Contract</h2>
 
-<h2>Agentic AI Project</h2>
+<p>I used a TypedDict called <strong>TeamState</strong> to maintain and share information between different agents in the LangGraph workflow.</p>
 
-<p>I have uploaded my <strong>Sailesh Medicals – Pharmacy Assistant Agentic AI Project</strong> folder into my GitHub repository.</p>
+<p><strong>message:</strong> Stores the customer or owner's message.</p>
 
-<p>The project uses LangChain, LangGraph, Groq, and Pydantic to create an AI-powered pharmacy assistant.</p>
+<p><strong>reply:</strong> Stores the response generated by the agents.</p>
 
-<p>The AI assistant helps customers check medicine availability, get medicine prices, and place medicine orders. The pharmacist verifies orders and prescription requirements before confirmation.</p>
+<p><strong>order:</strong> Stores the medicine order details collected by the Sales Agent.</p>
 
+<p><strong>approved:</strong> Stores the pharmacist's approval or rejection decision.</p>
 
+<p><strong>invoice:</strong> Stores the generated invoice details.</p>
+
+<p><strong>post:</strong> Stores the marketing content generated by the Marketing Agent.</p>
+
+<p><strong>done:</strong> Tracks the agents that have completed their tasks.</p>
+
+<p><strong>next:</strong> Stores the next agent selected by the Supervisor Agent.</p>
+
+<h2>My Supervisor Workflow</h2>
+
+<p>The Supervisor Agent is responsible for coordinating all the agents in Sailesh Medicals.</p>
+
+<p>When a customer sends a message, the Supervisor Agent analyzes the request and selects the appropriate agent.</p>
+
+<ol>
+    <li>If the customer asks about medicine availability or price, the Sales Agent handles the request.</li>
+    <li>If the customer wants to place an order, the Sales Agent collects the required details.</li>
+    <li>If the order requires pharmacist verification, the workflow requests approval.</li>
+    <li>If the pharmacist approves the order, the Operations Agent processes it.</li>
+    <li>If the pharmacist rejects the order, the Decline function sends a rejection response.</li>
+    <li>If the owner requests promotional content, the Marketing Agent generates a draft.</li>
+    <li>After completing the task, the agents report back to the Supervisor Agent.</li>
+</ol>
+
+<h2>Human-in-the-Loop Approval</h2>
+
+<p>I implemented a human-in-the-loop approval mechanism using <strong>interrupt()</strong> from LangGraph.</p>
+
+<p>When an order reaches the approval stage, the workflow pauses and asks the pharmacist or shop owner to approve or reject the order.</p>
+
+<p>If the pharmacist approves the order, the Operations Agent saves the order details and generates an invoice.</p>
+
+<p>If the pharmacist rejects the order, the Decline function sends a rejection message to the customer, and the rejected order is not saved as a confirmed order.</p>
+
+<p>This mechanism ensures that applicable medicine orders are reviewed by a human before processing.</p>
+
+<h2>My Project Workflow</h2>
+
+<p>The overall workflow of my Sailesh Medicals project is:</p>
+
+<ol>
+    <li>Customer sends a message to the pharmacy assistant.</li>
+    <li>Supervisor Agent analyzes the message.</li>
+    <li>Supervisor selects the Sales Agent or Marketing Agent.</li>
+    <li>Sales Agent checks medicine details and collects order information.</li>
+    <li>Pharmacist reviews applicable orders.</li>
+    <li>After approval, Operations Agent processes the order.</li>
+    <li>Order details are saved in the CSV database.</li>
+    <li>Invoice is generated and displayed to the customer.</li>
+</ol>
+
+<h2>Logging and Error Handling</h2>
+
+<p>I implemented logging in the project to track the execution of different agents and the decisions made by the Supervisor Agent.</p>
+
+<p>The <strong>team.log</strong> file records agent activities, supervisor decisions, order processing information, and errors.</p>
+
+<p>I also used GraphRecursionError handling to prevent uncontrolled workflow execution and display a friendly message if the graph exceeds its recursion limit.</p>
+
+<p>This helps in debugging the application and identifying problems in the multi-agent workflow.</p>
+
+<h2>My Testing</h2>
+
+<p>I tested the Sailesh Medicals multi-agent system using different customer and owner requests.</p>
+
+<ol>
+    <li><strong>Medicine Query:</strong> Asked about medicine availability. The Sales Agent provided the response.</li>
+    <li><strong>Medicine Order:</strong> Provided customer details and medicine quantity. The Sales Agent collected the order information.</li>
+    <li><strong>Order Approval:</strong> Approved an order as the pharmacist. The Operations Agent processed the approved order.</li>
+    <li><strong>Order Rejection:</strong> Rejected an order and verified that it was not saved as a confirmed order.</li>
+    <li><strong>Marketing Request:</strong> Sent an owner request to generate pharmacy promotional content. The Marketing Agent created a draft.</li>
+</ol>
+
+<p>I also checked the CSV database to verify order storage and the team.log file to monitor agent execution.</p>
+
+<h2>My Learning Outcomes</h2>
+
+<p>Through Day 8, I learned how to build a multi-agent AI application using LangChain and LangGraph.</p>
+
+<ol>
+    <li>Understanding multi-agent architecture.</li>
+    <li>Creating specialized AI agents.</li>
+    <li>Designing role cards for different agents.</li>
+    <li>Creating shared state using TypedDict.</li>
+    <li>Implementing a supervisor-based workflow.</li>
+    <li>Using conditional edges for agent routing.</li>
+    <li>Implementing human-in-the-loop approval using interrupt().</li>
+    <li>Using structured output with Pydantic.</li>
+    <li>Implementing logging and recursion limits.</li>
+    <li>Coordinating multiple agents to complete pharmacy operations.</li>
+</ol>
+
+<h2>Conclusion</h2>
+
+<p>In Day 8, I upgraded my <strong>Sailesh Medicals – Pharmacy Assistant Agentic AI Project</strong> from a basic AI assistant into a multi-agent system.</p>
+
+<p>Different agents are responsible for sales, marketing, and operations, while the Supervisor Agent coordinates their execution. Human-in-the-loop approval ensures that applicable medicine orders are verified before processing.</p>
+
+<p>This project helped me understand how multiple AI agents can work together to automate real-world business operations.</p>
