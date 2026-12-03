@@ -1,0 +1,6 @@
+name,medicine,qty,date,order_type,total,prescription_required,prescription_verified,order_id
+sunny,paracetamol,10,2026-12-03,pickup,200,False,False,legacy-e79044ade2c6a358afbf8d1837c376c3e718dbac13bef638af9992ab9fcf2edb
+Sai Pavan Teja,omeprazole,10,2026-12-03,pickup,450,True,True,legacy-b2cd74d6dab7224a0c5c4cae7aff78061e880c52fdbbdcddc0af988daea627a9
+Giri Kumar,amoxicillin,10,2026-12-04,delivery,600,True,True,legacy-17162436f8544580eaf1e8cf178621e75fa7f39238f590206d02342ce6bf658f
+Sunny,paracetamol,2,2026-12-02,pickup,40,False,False,legacy-58695145a9741a05e78861a17e9933d081e35ce2d039d7e3c78e6afeed29b536
+Sunny,paracetamol,10,2026-12-03,pickup,200,False,False,1a183cf5-2df9-4ff2-8a79-1aed09b3a1d9

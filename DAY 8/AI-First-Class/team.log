@@ -1,0 +1,492 @@
+2026-12-02 15:41:32,533 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 15:41:32,552 supervisor -> sales (User asks about medicine availability, which is a sales query.)
+2026-12-02 15:41:32,889 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 15:41:33,336 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 15:41:33,923 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-12-02 15:41:33,925 error
+Traceback (most recent call last):
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\app.py", line 45, in <module>
+    result = graph.invoke(
+        {
+    ...<3 lines>...
+        config
+    )
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4029, in invoke
+    for chunk in self.stream(
+                 ~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<11 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ):
+    ^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3086, in stream
+    for _ in runner.tick(
+             ~~~~~~~~~~~^
+        [t for t in loop.tasks.values() if not t.writes],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        schedule_task=loop.accept_push,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 210, in tick
+    run_with_retry(
+    ~~~~~~~~~~~~~~^
+        t,
+        ^^
+    ...<10 lines>...
+        },
+        ^^
+    )
+    ^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 637, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 794, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 479, in invoke
+    ret = self.func(*args, **kwargs)
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\agents.py", line 103, in sales
+    check = checker.invoke(state["message"])
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3479, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 6007, in invoke
+    return self.bound.invoke(
+           ~~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+        self._merge_configs(config),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **{**self.kwargs, **kwargs},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 540, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1941, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1748, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2090, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langchain_groq\chat_models.py", line 699, in _generate
+    _handle_groq_invalid_request(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langchain_groq\chat_models.py", line 134, in _handle_groq_invalid_request
+    raise e
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langchain_groq\chat_models.py", line 697, in _generate
+    response = self.client.create(messages=message_dicts, **params)
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\groq\resources\chat\completions.py", line 466, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/openai/v1/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<45 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\groq\_base_client.py", line 1284, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\groq\_base_client.py", line 1071, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.BadRequestError: Error code: 400 - {'error': {'message': 'Tool choice is required, but model did not call a tool', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': 'Yes, paracetamol is currently in stock and available for purchase. Let me know if you’d like to place an order or need any additional information!'}}
+During task with name 'sales' and id 'a2696dbd-c65b-322f-cf1e-bbbc69ecaaa0'
+2026-12-02 15:42:11,355 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 15:42:11,357 supervisor -> sales (Customer is requesting/paracetamol tablets, which is a sales inquiry.)
+2026-12-02 15:42:11,967 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 15:42:12,776 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 15:42:12,781 sales: order={'name': 'sunny', 'medicine': 'paracetamol', 'qty': 2, 'date': '2026-12-02', 'order_type': 'pickup', 'total': 40, 'prescription_required': False, 'prescription_verified': False}
+2026-12-02 15:42:13,499 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 15:42:13,502 supervisor -> operations (Order exists and hasn't been processed; sales already handled.)
+2026-12-02 15:42:24,084 owner_approval: approved=True
+2026-12-02 15:42:24,105 error
+Traceback (most recent call last):
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\app.py", line 76, in <module>
+    result = graph.invoke(
+        Command(resume=answer),
+        config
+    )
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4029, in invoke
+    for chunk in self.stream(
+                 ~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<11 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ):
+    ^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3086, in stream
+    for _ in runner.tick(
+             ~~~~~~~~~~~^
+        [t for t in loop.tasks.values() if not t.writes],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        schedule_task=loop.accept_push,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 210, in tick
+    run_with_retry(
+    ~~~~~~~~~~~~~~^
+        t,
+        ^^
+    ...<10 lines>...
+        },
+        ^^
+    )
+    ^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 637, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 794, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 479, in invoke
+    ret = self.func(*args, **kwargs)
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\agents.py", line 197, in operations
+    save_order(o)
+    ~~~~~~~~~~^^^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\tools.py", line 101, in save_order
+    writer.writerow(order)
+    ~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Program Files\Python313\Lib\csv.py", line 226, in writerow
+    return self.writer.writerow(self._dict_to_list(rowdict))
+                                ~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Program Files\Python313\Lib\csv.py", line 221, in _dict_to_list
+    raise ValueError("dict contains fields not in fieldnames: "
+                     + ", ".join([repr(x) for x in wrong_fields]))
+ValueError: dict contains fields not in fieldnames: 'prescription_verified'
+During task with name 'operations' and id '53d22068-c6f9-54cf-2505-47aca5bd6f61'
+2026-12-02 15:42:54,664 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 15:42:54,677 supervisor -> sales (Customer is requesting paracetamol tablets, a sales inquiry)
+2026-12-02 15:42:55,275 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 15:42:55,763 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 15:42:57,058 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 15:42:57,061 sales: order={'name': 'sunny', 'medicine': 'paracetamol', 'qty': 2, 'date': '2026-12-02', 'order_type': 'pickup', 'total': 40, 'prescription_required': False, 'prescription_verified': False}
+2026-12-02 15:42:57,811 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 15:42:57,814 supervisor -> operations (Order is complete (has_order true) and not yet processed; route to operations.)
+2026-12-02 15:42:59,192 owner_approval: approved=True
+2026-12-02 15:42:59,200 error
+Traceback (most recent call last):
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\app.py", line 76, in <module>
+    result = graph.invoke(
+        Command(resume=answer),
+        config
+    )
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4029, in invoke
+    for chunk in self.stream(
+                 ~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<11 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ):
+    ^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3086, in stream
+    for _ in runner.tick(
+             ~~~~~~~~~~~^
+        [t for t in loop.tasks.values() if not t.writes],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        schedule_task=loop.accept_push,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 210, in tick
+    run_with_retry(
+    ~~~~~~~~~~~~~~^
+        t,
+        ^^
+    ...<10 lines>...
+        },
+        ^^
+    )
+    ^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 637, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 794, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 479, in invoke
+    ret = self.func(*args, **kwargs)
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\agents.py", line 197, in operations
+    save_order(o)
+    ~~~~~~~~~~^^^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\tools.py", line 101, in save_order
+    writer.writerow(order)
+    ~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Program Files\Python313\Lib\csv.py", line 226, in writerow
+    return self.writer.writerow(self._dict_to_list(rowdict))
+                                ~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Program Files\Python313\Lib\csv.py", line 221, in _dict_to_list
+    raise ValueError("dict contains fields not in fieldnames: "
+                     + ", ".join([repr(x) for x in wrong_fields]))
+ValueError: dict contains fields not in fieldnames: 'prescription_verified'
+During task with name 'operations' and id 'e6746499-5a55-b356-8bbc-80d98619dbdb'
+2026-12-03 09:36:25,258 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:36:25,317 supervisor -> sales (Customer is requesting a medicine order (paracetamol tablets) and delivery, which is a sales inquiry.)
+2026-12-03 09:36:25,973 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:36:26,706 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:36:26,723 sales: order={'name': 'sunny', 'medicine': 'paracetamol', 'qty': 10, 'date': '2026-12-04', 'order_type': 'delivery', 'total': 200, 'prescription_required': False, 'prescription_verified': False}
+2026-12-03 09:36:27,532 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:36:27,552 supervisor -> operations (Order is complete (has_order true) and not yet processed; sales already handled the request.)
+2026-12-03 09:36:30,021 owner_approval: approved=True
+2026-12-03 09:36:30,057 error
+Traceback (most recent call last):
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\app.py", line 76, in <module>
+    result = graph.invoke(
+        Command(resume=answer),
+        config
+    )
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4029, in invoke
+    for chunk in self.stream(
+                 ~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<11 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ):
+    ^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3086, in stream
+    for _ in runner.tick(
+             ~~~~~~~~~~~^
+        [t for t in loop.tasks.values() if not t.writes],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        schedule_task=loop.accept_push,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 210, in tick
+    run_with_retry(
+    ~~~~~~~~~~~~~~^
+        t,
+        ^^
+    ...<10 lines>...
+        },
+        ^^
+    )
+    ^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 637, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 794, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 479, in invoke
+    ret = self.func(*args, **kwargs)
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\agents.py", line 197, in operations
+    save_order(o)
+    ~~~~~~~~~~^^^
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\tools.py", line 101, in save_order
+    writer.writerow(order)
+    ~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Program Files\Python313\Lib\csv.py", line 226, in writerow
+    return self.writer.writerow(self._dict_to_list(rowdict))
+                                ~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Program Files\Python313\Lib\csv.py", line 221, in _dict_to_list
+    raise ValueError("dict contains fields not in fieldnames: "
+                     + ", ".join([repr(x) for x in wrong_fields]))
+ValueError: dict contains fields not in fieldnames: 'prescription_verified'
+During task with name 'operations' and id '121eebce-24f2-def5-e7ca-8552576018d3'
+2026-12-03 09:41:32,083 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:41:32,141 supervisor -> sales (Customer is requesting medicine availability and wants to place an order.)
+2026-12-03 09:41:32,893 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:41:33,575 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:41:34,271 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:41:34,277 sales: order={'name': 'sunny', 'medicine': 'paracetamol', 'qty': 10, 'date': '2026-12-03', 'order_type': 'pickup', 'total': 200, 'prescription_required': False, 'prescription_verified': False}
+2026-12-03 09:41:35,123 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:41:35,125 supervisor -> operations (Order is complete (has_order true) and not yet processed; needs operations handling.)
+2026-12-03 09:41:37,587 owner_approval: approved=True
+2026-12-03 09:41:37,593 operations: order saved
+2026-12-03 09:41:37,597 supervisor -> FINISH (order handled)
+2026-12-03 09:42:38,635 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:42:38,641 supervisor -> sales (Customer is requesting medicine quantity and delivery, which is a sales inquiry.)
+2026-12-03 09:42:39,322 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:42:40,077 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:42:40,918 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:42:40,920 sales: order={'name': 'sai pavan', 'medicine': 'omeprazole', 'qty': 5, 'date': '2026-12-04', 'order_type': 'delivery', 'total': 225, 'prescription_required': True, 'prescription_verified': False}
+2026-12-03 09:42:41,505 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:42:41,511 supervisor -> operations (A complete order exists (has_order true) and hasn't been processed yet.)
+2026-12-03 09:42:44,180 owner_approval: approved=True
+2026-12-03 09:42:44,186 supervisor -> FINISH (order handled)
+2026-12-03 09:43:52,471 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:43:52,476 supervisor -> FINISH (No actionable request: no owner marketing request, no customer sales query, and no pending order.)
+2026-12-03 09:43:52,482 error
+Traceback (most recent call last):
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\app.py", line 81, in <module>
+    print("\nSailesh Medicals Bot:", result["reply"])
+                                     ~~~~~~^^^^^^^^^
+KeyError: 'reply'
+2026-12-03 09:52:06,944 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:52:06,992 supervisor -> sales (Customer is requesting medicine availability and placing an order, which should be handled by the sales worker.)
+2026-12-03 09:52:07,823 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:52:08,366 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:52:09,111 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:52:09,875 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:52:09,880 sales: order={'name': 'sai pavan', 'medicine': 'omeprazole', 'qty': 5, 'date': '2026-12-04', 'order_type': 'delivery', 'total': 225, 'prescription_required': True, 'prescription_verified': False}
+2026-12-03 09:52:10,820 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:52:10,824 supervisor -> operations (A complete order exists (has_order true) and hasn't been processed yet.)
+2026-12-03 09:52:14,761 owner_approval: approved=True
+2026-12-03 09:52:14,767 supervisor -> FINISH (order handled)
+2026-12-03 09:56:24,666 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:56:24,680 supervisor -> sales (Customer is requesting medicine quantity and delivery, which is a sales inquiry.)
+2026-12-03 09:56:25,550 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:56:26,494 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:56:26,496 sales: order={'name': 'Sai Pavan Teja', 'medicine': 'omeprazole', 'qty': 10, 'date': '2026-12-04', 'order_type': 'delivery', 'total': 450, 'prescription_required': True, 'prescription_verified': False}
+2026-12-03 09:56:27,438 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:56:27,441 supervisor -> operations (Order is complete (has_order true) and not yet processed; sales already handled.)
+2026-12-03 09:56:27,446 error
+Traceback (most recent call last):
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\app.py", line 55, in <module>
+    o = result["__interrupt__"][0].value["order"]
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+2026-12-03 09:57:38,786 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:57:38,789 supervisor -> sales (Customer is requesting medication availability and pickup, which is a sales inquiry.)
+2026-12-03 09:57:39,310 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:57:40,146 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:57:40,939 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:57:40,941 sales: order={'name': 'sai pavan', 'medicine': 'omeprazole', 'qty': 10, 'date': '2026-12-04', 'order_type': 'pickup', 'total': 450, 'prescription_required': True, 'prescription_verified': False}
+2026-12-03 09:57:41,768 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 09:57:41,770 supervisor -> operations (Customer placed an order (has_order true) that hasn't been processed yet; sales already handled.)
+2026-12-03 09:57:41,774 error
+Traceback (most recent call last):
+  File "C:\Users\sunny\OneDrive\Desktop\AI-First-Class\app.py", line 55, in <module>
+    o = result["__interrupt__"][0].value["order"]
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+2026-12-03 10:01:58,137 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:01:58,156 supervisor -> sales (Customer is requesting medicine quantity and delivery, which is a sales inquiry.)
+2026-12-03 10:01:59,333 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:02:00,489 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:02:00,492 sales: order=None
+2026-12-03 10:02:00,494 supervisor -> FINISH (customer question answered)
+2026-12-03 10:02:22,403 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:02:22,406 supervisor -> sales (Customer inquiry about a medicine (omeprazole) without order; route to sales.)
+2026-12-03 10:02:23,128 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:02:24,024 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-12-03 10:03:49,154 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:03:49,159 supervisor -> sales (Customer is requesting medication quantity and pickup, which is a sales inquiry.)
+2026-12-03 10:03:50,058 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:03:50,685 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:03:51,585 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:03:52,413 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:03:52,417 sales: order={'name': 'Sai Pavan Teja', 'medicine': 'omeprazole', 'qty': 10, 'date': '2026-12-03', 'order_type': 'pickup', 'total': 450, 'prescription_required': True, 'prescription_verified': False}
+2026-12-03 10:03:53,324 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:03:53,326 supervisor -> operations (Customer placed an order (has_order true) and sales already handled; now needs order processing.)
+2026-12-03 10:03:56,366 operations: order saved
+2026-12-03 10:03:56,369 supervisor -> FINISH (order handled)
+2026-12-03 10:12:02,705 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:12:02,723 supervisor -> sales (Customer is requesting a prescription medication (amoxicillin) and wants to place an order, which falls under sales handling.)
+2026-12-03 10:12:03,520 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:12:04,236 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:12:05,219 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:12:05,963 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:12:05,971 sales: order=None
+2026-12-03 10:12:05,973 supervisor -> FINISH (customer question answered)
+2026-12-03 10:12:47,105 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:12:47,109 supervisor -> FINISH (No actionable request from owner or customer and no pending order.)
+2026-12-03 10:13:22,558 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:13:22,562 supervisor -> sales (Customer is requesting a specific medication and delivery, which falls under sales handling.)
+2026-12-03 10:13:23,209 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:13:24,333 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:13:25,210 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:13:25,216 sales: order={'name': 'Giri Kumar', 'medicine': 'amoxicillin', 'qty': 10, 'date': '2026-12-04', 'order_type': 'delivery', 'total': 600, 'prescription_required': True, 'prescription_verified': False}
+2026-12-03 10:13:26,141 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:13:26,149 supervisor -> operations (A complete order exists (has_order is true) and sales step already done, so it should be processed by operations.)
+2026-12-03 10:13:34,496 operations: order saved
+2026-12-03 10:13:34,500 supervisor -> FINISH (order handled)
+2026-12-03 10:17:44,805 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:17:44,817 supervisor -> FINISH (User said goodbye; no further action required.)
+2026-12-03 10:17:49,977 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:17:49,981 supervisor -> FINISH (User sent a stop command with no pending order or request; nothing further to process.)
+2026-12-03 10:36:49,992 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:36:50,017 supervisor -> sales (Customer asks about shop opening hours, a sales-type inquiry)
+2026-12-03 10:36:50,726 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:36:51,207 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:36:52,200 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-12-03 10:51:43,821 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:51:43,846 supervisor -> sales (Customer asks about shop hours, a sales/customer service query.)
+2026-12-03 10:51:43,852 supervisor -> FINISH (customer question answered)
+2026-12-03 10:56:10,862 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:56:10,870 supervisor -> FINISH (User asks about shop hours, which is a general inquiry not requiring marketing, sales, or operations handling.)
+2026-12-03 10:58:45,997 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 10:58:46,004 supervisor -> FINISH (User asked about shop hours, which can be answered directly without routing to marketing, sales, or operations.)
+2026-12-03 11:02:10,925 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 11:02:10,934 supervisor -> FINISH (User asks about shop hours, a simple inquiry that can be answered directly without involving marketing, sales, or operations.)
+2026-12-03 13:35:06,706 supervisor -> sales (customer support or sales inquiry)
+2026-12-03 13:35:06,726 supervisor -> FINISH (customer inquiry answered)
+2026-12-03 13:35:52,331 supervisor -> sales (customer support or sales inquiry)
+2026-12-03 13:35:52,345 supervisor -> FINISH (customer inquiry answered)
+2026-12-03 13:42:49,763 supervisor -> sales (customer support or sales inquiry)
+2026-12-03 13:42:51,135 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 13:42:51,201 supervisor -> FINISH (customer inquiry answered)
+2026-12-03 13:43:48,166 supervisor -> sales (customer support or sales inquiry)
+2026-12-03 13:43:48,172 supervisor -> FINISH (customer inquiry answered)
+2026-12-03 13:45:52,423 supervisor -> sales (customer support or sales inquiry)
+2026-12-03 13:45:52,436 supervisor -> FINISH (customer inquiry answered)
+2026-12-03 13:52:57,673 supervisor -> sales (customer support or sales inquiry)
+2026-12-03 13:52:59,279 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 13:52:59,301 supervisor -> FINISH (customer inquiry answered)
+2026-12-03 13:54:01,194 supervisor -> sales (customer support or sales inquiry)
+2026-12-03 13:54:01,202 supervisor -> FINISH (customer inquiry answered)
+2026-12-03 13:54:36,617 supervisor -> sales (customer support or sales inquiry)
+2026-12-03 13:54:36,620 supervisor -> FINISH (customer inquiry answered)
+2026-12-03 13:55:12,391 supervisor -> sales (customer support or sales inquiry)
+2026-12-03 13:55:12,395 supervisor -> FINISH (customer inquiry answered)
+2026-12-03 14:05:35,893 supervisor -> sales (customer support or sales inquiry)
+2026-12-03 14:05:36,506 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 14:05:36,519 supervisor -> FINISH (customer inquiry answered)
+2026-12-03 14:06:01,354 supervisor -> sales (customer support or sales inquiry)
+2026-12-03 14:06:02,333 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 14:06:02,336 supervisor -> FINISH (customer inquiry answered)
+2026-12-03 14:07:20,767 supervisor -> sales (customer support or sales inquiry)
+2026-12-03 14:07:21,550 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 14:07:21,553 supervisor -> FINISH (customer inquiry answered)
+2026-12-03 14:08:21,395 supervisor -> sales (customer support or sales inquiry)
+2026-12-03 14:08:22,277 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 14:08:22,284 supervisor -> FINISH (customer inquiry answered)
+2026-12-03 14:09:33,385 supervisor -> sales (customer support or sales inquiry)
+2026-12-03 14:09:34,125 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 14:09:34,128 supervisor -> FINISH (customer inquiry answered)
+2026-12-03 14:18:38,628 supervisor -> sales (customer support or sales inquiry)
+2026-12-03 14:18:40,221 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 14:18:40,246 supervisor -> FINISH (customer inquiry answered)
+2026-12-03 14:18:52,424 supervisor -> sales (customer support or sales inquiry)
+2026-12-03 14:18:53,141 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 14:18:53,144 supervisor -> FINISH (customer inquiry answered)
+2026-12-03 14:19:08,383 supervisor -> sales (customer support or sales inquiry)
+2026-12-03 14:19:08,861 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 14:19:08,863 supervisor -> FINISH (customer inquiry answered)
+2026-12-03 14:20:43,845 supervisor -> sales (customer support or sales inquiry)
+2026-12-03 14:20:43,895 supervisor -> FINISH (customer inquiry answered)
+2026-12-03 14:24:48,764 supervisor -> sales (customer support or sales inquiry)
+2026-12-03 14:24:50,675 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 14:24:50,740 supervisor -> owner_approval (complete order pending pharmacist approval)
+2026-12-03 14:24:57,773 supervisor -> operations (pharmacist approved order)
+2026-12-03 14:24:57,796 supervisor -> FINISH (terminal workflow node completed)
