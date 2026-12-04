@@ -1,241 +1,108 @@
+# DAY 9 TASKS
 
-# 💊 Sailesh Medicals – AI Pharmacy Assistant
+## My Project
 
-An AI-powered Pharmacy Assistant built using Python and AI Agents to automate customer interactions, check medicine availability, calculate order prices, and manage pharmacy orders efficiently.
+I connected my **Sailesh Medicals – Pharmacy Assistant Agentic AI Project** to real-world services. On Day 9, I worked on integrating Telegram, Google Sheets, and Gmail with my existing AI agent team.
 
----
+The main objective was to make the pharmacy assistant accessible through Telegram, store approved medicine orders in Google Sheets, and send order confirmation details through Gmail.
 
-## 📌 Project Overview
+The project uses the following integrations:
 
-**Sailesh Medicals AI Assistant** is an intelligent pharmacy chatbot designed to simplify pharmacy operations and improve customer service.
+- **Telegram:** Provides an interface for customers to communicate with the AI pharmacy assistant.
+- **Google Sheets:** Stores approved medicine order details as records.
+- **Gmail:** Sends order confirmation and invoice details to the shop owner.
+- **Owner Approval:** Allows the pharmacist or shop owner to approve or decline medicine orders through Telegram buttons.
 
-Customers can interact with the assistant using natural language to:
+## My Split
 
-- 💊 Check medicine availability.
-- 💰 Get medicine prices.
-- ❓ Ask pharmacy-related questions.
-- 🛒 Place medicine orders.
-- 🧮 Calculate the total order amount.
-- 📦 Choose pickup or other supported order options.
-- ✅ Receive order confirmation.
+In my business, **Sailesh Medicals**, the AI bot acts as the receptionist, customers communicate with the bot through Telegram, and the pharmacist or shop owner verifies and approves medicine orders.
 
-The system uses multiple AI agents to handle customer inquiries, sales operations, and order processing.
+**Telegram Bot (`bot.py`):** It acts as the front door of my application. Customers can ask about medicine availability, prices, and place orders through Telegram.
 
----
+**async and await:** These are used to handle multiple customer requests without blocking the entire Telegram bot while the AI agent team processes a request.
 
-## ✨ Key Features
+**Owner Approval:** It sends medicine order details to the shop owner through Telegram with Approve and Decline buttons. Only the authorized owner can approve or decline orders.
 
-- 🤖 **AI-Powered Chatbot:** Understands and responds to customer messages.
-- 💊 **Medicine Availability:** Checks medicine stock from CSV records.
-- 💰 **Price Calculation:** Automatically calculates order totals.
-- 🛒 **Order Management:** Processes customer medicine orders.
-- 📦 **Stock Management:** Tracks available medicine quantities.
-- 📄 **CSV Integration:** Stores customer orders in CSV files.
-- 🧾 **Order Records:** Maintains order details, including customer name, medicine, quantity, date, order type, and total amount.
-- 🔐 **Prescription Verification:** Supports prescription-related order verification.
-- 🕒 **Business Hours:** Provides pharmacy opening and closing information.
-- 🧠 **Multi-Agent Architecture:** Uses specialized agents for different pharmacy operations.
+**Google Sheets:** It stores approved medicine order details, such as customer name, medicine name, quantity, order date, order type, and total amount.
 
----
+**Gmail:** It sends order confirmation and invoice details to the shop owner after the order is processed.
 
-## 🛠️ Technologies Used
+**save_order:** It saves approved medicine order details in Google Sheets instead of storing them only in a CSV file.
 
-| Technology | Purpose |
-|---|---|
-| Python | Core programming language |
-| LangChain | AI application development |
-| LangGraph | Multi-agent workflow management |
-| Groq API | LLM integration |
-| CSV | Medicine inventory and order storage |
-| Python-dotenv | Environment variable management |
-| Git & GitHub | Version control |
+**CSV Backup:** If Google Sheets is unavailable, the system stores the order details in the CSV database as a backup.
 
----
+## Pydantic Model for My Business
 
-## 🏗️ Project Architecture
+In my business, the Pydantic model collects and validates the following customer and medicine order details:
 
-The application follows a multi-agent architecture.
+1. Customer name
+2. Medicine name
+3. Required quantity
+4. Order date
+5. Order type (Pickup or Delivery)
+6. Prescription requirement
 
-1. **Supervisor Agent:** Understands customer requests and routes them to the appropriate agent.
-2. **Marketing Agent:** Handles promotional and marketing-related requests.
-3. **Sales & Support Agent:** Handles medicine inquiries, availability, pricing, and customer support.
-4. **Operations Agent:** Manages order processing and order storage.
-5. **Owner Approval:** Supports approval-based order processing where configured.
+The Pydantic model ensures that the customer provides the required information before processing a medicine order.
 
----
+After collecting the details, the information is passed to the AI agent team. The system checks medicine availability, retrieves the medicine price, calculates the total amount, and requests pharmacist approval.
 
-## 📂 Project Structure
+After approval, the order details are stored in Google Sheets, and an invoice confirmation is sent through Gmail.
 
-```text
-Sailesh-Medicals/
-│
-├── agents.py
-├── team.py
-├── tools.py
-├── app.py
-├── test_email.py
-│
-├── data/
-│   ├── medicines.csv
-│   └── orders.csv
-│
-├── .env
-├── .gitignore
-├── requirements.txt
-└── README.md
-```
+## Telegram Integration
 
-*The structure may vary depending on your implementation.*
+I integrated my Sailesh Medicals project with Telegram using the Telegram Bot API.
 
----
+I created a Telegram bot using **@BotFather** and generated a bot token. The token is stored securely in the `.env` file.
 
-## ⚙️ Installation and Setup
+The Telegram bot supports the following operations:
 
-### 1. Clone the Repository
+- `/start` – Starts the pharmacy assistant.
+- `/myid` – Displays the Telegram chat ID.
+- Customer messages – Allows customers to ask questions and place medicine orders.
+- Approve / Decline buttons – Allows the shop owner to verify and respond to pending orders.
 
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
+The `bot.py` file connects Telegram with my existing AI agent team.
 
-### 2. Navigate to the Project Folder
+## Google Sheets Integration
 
-```bash
-cd Sailesh-Medicals
-```
+I integrated Google Sheets to maintain customer medicine order records.
 
-### 3. Create a Virtual Environment
+I created a Google Cloud project, enabled the Google Sheets API and Google Drive API, and generated service account credentials.
 
-```bash
-python -m venv .venv
-```
+The service account allows my Python application to access Google Sheets without requiring manual login every time.
 
-### 4. Activate the Virtual Environment
+After an order is approved, the `save_order` function stores the order details in the Google Sheets database.
 
-**Windows:**
+The `credentials.json` file and Google Sheet ID are configured securely and are not exposed publicly on GitHub.
 
-```bash
-.venv\Scripts\activate
-```
+## Gmail Integration
 
-### 5. Install Dependencies
+I integrated Gmail to send medicine order confirmation and invoice details.
 
-```bash
-pip install -r requirements.txt
-```
+I enabled 2-Step Verification in my Google account and generated a Gmail App Password.
 
-### 6. Configure Environment Variables
+The Gmail configuration is stored securely in the `.env` file.
 
-Create a `.env` file in the project directory.
+After an order is approved and saved, the system uses Python's `smtplib` library to send an email containing the order details and total amount to the shop owner.
 
-```env
-GROQ_API_KEY=your_groq_api_key
-```
+## Agentic AI Project
 
-Add any other environment variables required by your implementation.
+I upgraded my **Sailesh Medicals – Pharmacy Assistant Agentic AI Project** by connecting the existing Day 8 AI agent team with real-world services.
 
-### 7. Run the Application
+The project uses LangChain, LangGraph, Groq, Pydantic, Telegram, Google Sheets, and Gmail.
 
-```bash
-python app.py
-```
+The AI assistant helps customers check medicine availability, get medicine prices, and place medicine orders.
 
----
+The pharmacist or shop owner verifies medicine availability and prescription requirements before approving an order.
 
-## 💬 Example Customer Interaction
+After approval, the system stores the order details in Google Sheets and sends an invoice confirmation through Gmail.
 
-### 👤 Customer
+If Google Sheets fails, the system uses the CSV database as a backup to avoid losing approved order records.
 
-```text
-Hi, I am Sunny. I want to order 10 paracetamol tablets for pickup today.
-Please check availability, calculate the total amount, and process my order.
-```
+## GitHub Repository
 
-### 🤖 AI Assistant
+I uploaded my updated Sailesh Medicals project files to my GitHub repository.
 
-```text
-Paracetamol is available.
-Stock: 88
+The `.env`, `credentials.json`, `.venv`, and `team.log` files are excluded from GitHub using `.gitignore`.
 
-Your order details have been processed.
-
-Total Amount: ₹200
-Order Type: Pickup
-```
-
-*Example interaction based on the project workflow.*
-
----
-
-## 📊 Order Management
-
-The application maintains order records in CSV format.
-
-### Example Order Record
-
-| Customer | Medicine | Quantity | Order Type | Total |
-|---|---|---:|---|---:|
-| Sunny | Paracetamol | 10 | Pickup | ₹200 |
-
-Order records can include:
-
-- Customer name
-- Medicine name
-- Quantity
-- Order date
-- Order type
-- Total amount
-- Prescription requirement
-- Prescription verification status
-
----
-
-## 🔒 Security
-
-- 🔑 API keys are stored in environment variables.
-- 🚫 Sensitive credentials should not be committed to GitHub.
-- 🔐 `.env` should be included in `.gitignore`.
-- 🛡️ Customer and order records should be handled securely.
-
----
-
-## 🚀 Future Enhancements
-
-- 📱 Telegram chatbot integration.
-- 📊 Google Sheets integration.
-- 📧 Gmail invoice generation.
-- 💳 Online payment integration.
-- 📦 Real-time inventory updates.
-- 📅 Medicine expiry-date tracking.
-- 🧾 Improved prescription verification.
-- 🌐 Web-based pharmacy dashboard.
-
----
-
-## 🎯 Learning Outcomes
-
-Through this project, I gained practical experience in:
-
-- Python programming.
-- AI Agent development.
-- Multi-agent workflow orchestration.
-- LangGraph implementation.
-- LLM integration using Groq.
-- CSV file handling.
-- Environment variable management.
-- Git and GitHub.
-
----
-
-## 👨‍💻 Developer
-
-**Sunny Rineesh**
-
-🎓 AI Agents Workshop – Level 4 Capstone Project
-
-🔗 **GitHub:** [Rineesh07](https://github.com/Rineesh07)
-
----
-
-⭐ If you find this project interesting, feel free to explore the repository!
-
-**© 2026 Sailesh Medicals – AI Pharmacy Assistant**
+This protects sensitive information, API keys, Google service account credentials, and unnecessary project files from being publicly exposed.
